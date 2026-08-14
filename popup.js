@@ -27,7 +27,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  selectValueEl.addEventListener('change', saveState);
+  selectValueEl.addEventListener('change', () => {
+    saveState();
+    generateFeedback();
+  });
   likeTextEl.addEventListener('input', saveState);
   dislikeTextEl.addEventListener('input', saveState);
   autoSubmitEl.addEventListener('change', saveState);
@@ -107,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  aiGenerateBtn.addEventListener('click', () => {
+  function generateFeedback() {
     if (aiGenerateBtn.disabled) return; // Prevent multiple clicks during animation
 
     const sentiment = selectValueEl.value;
@@ -194,7 +197,9 @@ document.addEventListener('DOMContentLoaded', () => {
       
       typeWriter(); // Start typing
     }, 700); // 700ms thinking delay
-  });
+  }
+
+  aiGenerateBtn.addEventListener('click', generateFeedback);
 
   // Apply and Submit button
   document.getElementById('applyAndSubmit').addEventListener('click', () => {
