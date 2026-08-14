@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8">
   <title>TER Autofill</title>
   <style>
     /* Reset some default styles */
@@ -39,7 +40,7 @@
       font-weight: 500;
     }
 
-    select, input[type="text"] {
+    select, input[type="text"], textarea {
       width: 100%;
       padding: 12px;
       margin-bottom: 5px;
@@ -49,12 +50,25 @@
       background-color: #fff;
       box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
       transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+      font-family: inherit;
+      resize: vertical;
     }
 
-    select:focus, input[type="text"]:focus {
+    select:focus, input[type="text"]:focus, textarea:focus {
       border-color: #007bff;
       box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
       outline: none;
+    }
+
+    @keyframes aiPulse {
+      0% { box-shadow: 0 0 5px rgba(23, 162, 184, 0.2); border-color: #17a2b8; }
+      50% { box-shadow: 0 0 15px rgba(23, 162, 184, 0.8); border-color: #17a2b8; }
+      100% { box-shadow: 0 0 5px rgba(23, 162, 184, 0.2); border-color: #17a2b8; }
+    }
+
+    .ai-typing-glow {
+      animation: aiPulse 1.5s infinite !important;
+      background-color: #f8ffff !important;
     }
 
     button {
@@ -106,15 +120,26 @@
     </select>
   </div>
 
+  <div style="text-align: right; margin-bottom: 15px; margin-top: -10px;">
+    <button id="aiGenerateBtn" style="background-color: #17a2b8; width: auto; padding: 6px 12px; font-size: 13px; display: inline-block; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">✨ Smart Generate</button>
+  </div>
+
   <div class="form-group">
     <label for="likeText">What did you like about the teacher:</label>
-    <input type="text" id="likeText" value="Very knowledgeable and engaging." placeholder="Enter your positive feedback" />
+    <textarea id="likeText" placeholder="Enter your positive feedback" rows="2">Very knowledgeable and engaging.</textarea>
   </div>
 
   <div class="form-group">
     <label for="dislikeText">What did you dislike about the teacher:</label>
-    <input type="text" id="dislikeText" value="No specific feedback to share." placeholder="Enter your constructive feedback" />
+    <textarea id="dislikeText" placeholder="Enter your constructive feedback" rows="2">No specific feedback to share.</textarea>
   </div>
+
+  <div class="form-group" style="display: flex; align-items: center; justify-content: space-between;">
+    <label for="autoSubmit" style="margin-bottom: 0;">Auto-Submit Form</label>
+    <input type="checkbox" id="autoSubmit" checked style="width: auto; margin-bottom: 0;">
+  </div>
+
+  <p id="statusMessage" style="font-size: 13px; margin-bottom: 15px; display: none; text-align: center; font-weight: 500;"></p>
 
   <button id="applyAndSubmit">Apply and Submit</button>
 

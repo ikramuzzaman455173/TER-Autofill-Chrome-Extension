@@ -3,7 +3,7 @@
   "name": "TER Autofill Extension",
   "version": "1.0",
   "description": "Automatically fills and submits the TER form.",
-  "permissions": ["scripting", "activeTab"],
+  "permissions": ["scripting", "activeTab", "storage"],
   "action": {
     "default_popup": "popup.html"
   },
