@@ -37,72 +37,72 @@ document.addEventListener('DOMContentLoaded', () => {
   const feedbackData = {
     strongly_agree: {
       likes: [
-        "Absolutely brilliant teaching! One of the best instructors I've ever had.",
-        "The classes were incredibly engaging, and the teacher's enthusiasm was contagious.",
-        "Exceptional clarity in explaining complex concepts. Outstanding real-world examples.",
-        "An outstanding educational experience. The teacher went above and beyond for students."
+        "Sir teaches very well. I really liked his classes.",
+        "The classes were very helpful and easy to understand.",
+        "He is a very friendly teacher and explains everything clearly.",
+        "One of the best teachers. He always clears our doubts."
       ],
       dislikes: [
-        "None at all. The entire course was perfectly executed.",
-        "Nothing to complain about. It was a flawless experience.",
-        "I have zero negative feedback. Everything was beyond my expectations.",
-        "No issues whatsoever. Keep up the phenomenal work!"
+        "No complaints at all. Everything was perfect.",
+        "Nothing bad to say. The classes were great.",
+        "I don't have any negative feedback.",
+        "Everything was fine."
       ]
     },
     agree: {
       likes: [
-        "The instructor was highly engaging and explained complex topics clearly.",
-        "Very knowledgeable and always ready to help students with their doubts.",
-        "Excellent teaching methodology. The classes were interactive and fun.",
-        "I really appreciated the clear communication and structured lesson plans."
+        "Good teacher. The classes were interesting.",
+        "He explains the topics nicely with good examples.",
+        "The slides and notes provided were very helpful.",
+        "I liked the way he teaches. Very clear."
       ],
       dislikes: [
-        "No specific feedback to share. Keep up the good work!",
-        "None. The classes were well balanced.",
-        "Everything was great, maybe just provide a few more practice materials.",
-        "Nothing major. Perhaps a few more interactive quizzes would be fun."
+        "No issues. Keep it up.",
+        "Everything was mostly okay.",
+        "Maybe add some more practice math problems.",
+        "Nothing specific to say here."
       ]
     },
     neutral: {
       likes: [
-        "The materials provided were helpful and the teacher was punctual.",
-        "Good effort from the teacher. The syllabus was covered on time.",
-        "The teaching was okay, and the standard concepts were delivered properly.",
-        "The classes were fairly standard with decent explanations."
+        "The teaching was okay. Syllabus was finished on time.",
+        "He is regular in class and gives notes.",
+        "Normal classes. Nothing very special but okay.",
+        "The class was standard."
       ],
       dislikes: [
-        "The pace could be adjusted for better understanding.",
-        "More interactive sessions and student engagement would be nice.",
-        "Some topics needed more in-depth explanation rather than just reading slides.",
-        "Average experience. The lectures felt a bit monotonous at times."
+        "Sometimes he teaches a bit too fast.",
+        "Classes can be a bit boring sometimes.",
+        "Would be better if he gave more practical examples.",
+        "I think the slides could be better."
       ]
     },
     disagree: {
       likes: [
-        "The teacher was polite and maintained a professional attitude.",
-        "Appreciate the effort put into creating the presentation slides.",
-        "The reference materials provided at the beginning were somewhat helpful.",
-        "Classes started on time, which was appreciated."
+        "He was polite and came to class on time.",
+        "Gave some notes at the beginning.",
+        "He tried his best to teach.",
+        "Classes started on time."
       ],
       dislikes: [
-        "The teaching pace was too fast, making it hard to follow the core concepts.",
-        "Classes lacked interactivity and were mostly one-way lectures.",
-        "Needs improvement in explaining difficult topics. Real-world examples were missing.",
-        "Communication could be better. Doubts were not always addressed clearly."
+        "He teaches too fast, so it is hard to follow.",
+        "Classes are not very interactive.",
+        "It is hard to understand when he explains difficult topics.",
+        "He doesn't clear our doubts properly."
       ]
     },
     strongly_disagree: {
       likes: [
-        "The course outline was provided early in the semester.",
-        "The grading policy was mentioned at the beginning of the course.",
-        "Attendance was tracked regularly.",
-        "The classroom was well-organized."
+        "He took attendance regularly.",
+        "Course outline was given on the first day.",
+        "Classes happened on time.",
+        "Nothing special to say here."
       ],
       dislikes: [
-        "The teaching style was highly ineffective. I struggled to understand most of the topics.",
-        "There was a complete lack of student engagement. The classes were extremely monotonous.",
-        "The instructor was often unprepared and rushed through the syllabus without proper explanations.",
-        "Very poor communication. Student queries were either ignored or not answered adequately."
+        "I really struggled to understand anything in his class.",
+        "Very boring classes. He just reads from the slides.",
+        "Poor communication. Doesn't answer student questions.",
+        "The teaching style is not good at all. I couldn't learn much."
       ]
     }
   };
