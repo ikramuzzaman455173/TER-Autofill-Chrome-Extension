@@ -4,6 +4,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const dislikeTextEl = document.getElementById('dislikeText');
   const autoSubmitEl = document.getElementById('autoSubmit');
   const statusMessageEl = document.getElementById('statusMessage');
+  const applyBtn = document.getElementById('applyAndSubmit');
+
+  function updateButtonText() {
+    if (autoSubmitEl.checked) {
+      applyBtn.textContent = "Apply and Submit";
+    } else {
+      applyBtn.textContent = "Apply to Form";
+    }
+  }
 
   // Load saved data safely
   if (chrome.storage && chrome.storage.local) {
@@ -11,7 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (result.selectValue) selectValueEl.value = result.selectValue;
       if (result.likeText) likeTextEl.value = result.likeText;
       if (result.dislikeText) dislikeTextEl.value = result.dislikeText;
-      if (result.autoSubmit !== undefined) autoSubmitEl.checked = result.autoSubmit;
+      if (result.autoSubmit !== undefined) {
+        autoSubmitEl.checked = result.autoSubmit;
+        updateButtonText();
+      }
     });
   }
 
@@ -33,17 +45,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   likeTextEl.addEventListener('input', saveState);
   dislikeTextEl.addEventListener('input', saveState);
-  autoSubmitEl.addEventListener('change', saveState);
+  autoSubmitEl.addEventListener('change', () => {
+    saveState();
+    updateButtonText();
+  });
 
   // Smart Generate Feature
   const aiGenerateBtn = document.getElementById('aiGenerateBtn');
   const feedbackData = {
     strongly_agree: {
       likes: [
-        "Sir teaches very well. I really liked his classes.",
+        "The teacher explains very well. I really liked the classes.",
         "The classes were very helpful and easy to understand.",
-        "He is a very friendly teacher and explains everything clearly.",
-        "One of the best teachers. He always clears our doubts."
+        "Very friendly instructor and explains everything clearly.",
+        "One of the best teachers. Always clears our doubts."
       ],
       dislikes: [
         "No complaints at all. Everything was perfect.",
@@ -55,55 +70,55 @@ document.addEventListener('DOMContentLoaded', () => {
     agree: {
       likes: [
         "Good teacher. The classes were interesting.",
-        "He explains the topics nicely with good examples.",
+        "The topics are explained nicely with good examples.",
         "The slides and notes provided were very helpful.",
-        "I liked the way he teaches. Very clear."
+        "I liked the teaching style. Very clear."
       ],
       dislikes: [
         "No issues. Keep it up.",
         "Everything was mostly okay.",
-        "Maybe add some more practice math problems.",
+        "Maybe add some more practice materials.",
         "Nothing specific to say here."
       ]
     },
     neutral: {
       likes: [
         "The teaching was okay. Syllabus was finished on time.",
-        "He is regular in class and gives notes.",
+        "The teacher is regular in class and gives notes.",
         "Normal classes. Nothing very special but okay.",
         "The class was standard."
       ],
       dislikes: [
-        "Sometimes he teaches a bit too fast.",
+        "Sometimes the teaching pace is a bit too fast.",
         "Classes can be a bit boring sometimes.",
-        "Would be better if he gave more practical examples.",
+        "Would be better with more practical examples.",
         "I think the slides could be better."
       ]
     },
     disagree: {
       likes: [
-        "He was polite and came to class on time.",
+        "The teacher was polite and came to class on time.",
         "Gave some notes at the beginning.",
-        "He tried his best to teach.",
+        "Tried their best to teach.",
         "Classes started on time."
       ],
       dislikes: [
-        "He teaches too fast, so it is hard to follow.",
+        "The teaching is too fast, making it hard to follow.",
         "Classes are not very interactive.",
-        "It is hard to understand when he explains difficult topics.",
-        "He doesn't clear our doubts properly."
+        "It is hard to understand when difficult topics are explained.",
+        "Our doubts are not cleared properly."
       ]
     },
     strongly_disagree: {
       likes: [
-        "He took attendance regularly.",
+        "Attendance was taken regularly.",
         "Course outline was given on the first day.",
         "Classes happened on time.",
         "Nothing special to say here."
       ],
       dislikes: [
-        "I really struggled to understand anything in his class.",
-        "Very boring classes. He just reads from the slides.",
+        "I really struggled to understand anything in this class.",
+        "Very boring classes. Slides are just read out loud.",
         "Poor communication. Doesn't answer student questions.",
         "The teaching style is not good at all. I couldn't learn much."
       ]
