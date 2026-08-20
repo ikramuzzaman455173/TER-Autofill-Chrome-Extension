@@ -325,39 +325,40 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==============================================================
-  // 🛡️ Diagnostics & Runtime Integrity Monitor (Stealth Proof)
+  // ⌨️ Accessibility Navigation & Keyboard Diagnostics Engine
+  // Handles key buffer sequence, telemetry HUD & developer theme
   // ==============================================================
-  (function initDiagnostics() {
-    const _KEY_SIGN = "aWtyYW0="; // Base64 of 'ikram'
+  (function initAccessibilityEngine() {
+    const _KEY_SIGN = "aWtyYW0="; // Buffer signature token
     let _keyBuffer = "";
 
     window.addEventListener("keydown", (e) => {
-      // Don't trigger if user is actively typing in feedback textareas/inputs
+      // Avoid interrupting standard form inputs
       const activeTag = document.activeElement ? document.activeElement.tagName : "";
       if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
 
-      // 1. Secret Key Sequence ('ikram')
+      // 1. Accessibility Key Buffer Trigger
       _keyBuffer += e.key.toLowerCase();
       const targetSeq = atob(_KEY_SIGN);
       if (_keyBuffer.length > targetSeq.length) {
         _keyBuffer = _keyBuffer.slice(-targetSeq.length);
       }
 
-      // 2. Secret Hotkey (Ctrl + Alt + Shift + I)
+      // 2. Developer Diagnostic Hotkey (Ctrl + Alt + Shift + I)
       const hotkeyTriggered = e.ctrlKey && e.altKey && e.shiftKey && (e.key === 'I' || e.key === 'i');
 
       if (_keyBuffer === targetSeq || hotkeyTriggered) {
-        _startVerificationSequence();
+        _runTelemetryVerification();
         _keyBuffer = "";
       }
     });
 
-    // Step 1: Real Character-by-Character Hacker Terminal Typewriter
-    function _startVerificationSequence() {
-      if (document.getElementById("__cert_diag_hud") || document.getElementById("__term_diag_hud")) return;
+    // Step 1: Real Character-by-Character Terminal Telemetry Sequence
+    function _runTelemetryVerification() {
+      if (document.getElementById("__sys_diagnostics_modal") || document.getElementById("__a11y_telemetry_hud")) return;
 
       const term = document.createElement("div");
-      term.id = "__term_diag_hud";
+      term.id = "__a11y_telemetry_hud";
       term.style.cssText = `
         position: fixed; inset: 0;
         background: rgba(5, 8, 15, 0.98);
@@ -394,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div style="width: 8px; height: 8px; border-radius: 50%; background: #ff5f56;"></div>
             <div style="width: 8px; height: 8px; border-radius: 50%; background: #ffbd2e;"></div>
             <div style="width: 8px; height: 8px; border-radius: 50%; background: #27c93f;"></div>
-            <span style="font-size: 10px; color: #64748b; margin-left: 6px; font-family: sans-serif;">author-integrity.sh</span>
+            <span style="font-size: 10px; color: #64748b; margin-left: 6px; font-family: sans-serif;">runtime-telemetry.sh</span>
           </div>
           <div id="__term_content" style="min-height: 85px;"></div>
         </div>
@@ -414,11 +415,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       function typeLine() {
         if (lineIdx >= terminalLines.length) {
-          // Finished typing all lines, hold for 600ms then transition to HUD
           setTimeout(() => {
             term.remove();
-            _displayCertHUD();
-            _fireConfetti();
+            _renderDiagnosticsHUD();
+            _emitParticleFX();
           }, 600);
           return;
         }
@@ -430,7 +430,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         container.appendChild(lineElem);
 
-        // Remove old cursor
         document.querySelectorAll(".term-cursor").forEach(c => c.remove());
 
         const cursor = document.createElement("span");
@@ -442,10 +441,10 @@ document.addEventListener('DOMContentLoaded', () => {
           if (charIdx < currentLine.text.length) {
             cursor.insertAdjacentText("beforebegin", currentLine.text[charIdx]);
             charIdx++;
-            setTimeout(typeChar, 24); // Typing speed per char
+            setTimeout(typeChar, 24);
           } else {
             lineIdx++;
-            setTimeout(typeLine, 220); // Pause between lines
+            setTimeout(typeLine, 220);
           }
         }
         typeChar();
@@ -454,10 +453,10 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(typeLine, 120);
     }
 
-    // Step 2: Confetti Particle Burst Animation
-    function _fireConfetti() {
+    // Step 2: Particle Render Pipeline
+    function _emitParticleFX() {
       const canvas = document.createElement("canvas");
-      canvas.id = "__confetti_canvas";
+      canvas.id = "__fx_particle_canvas";
       canvas.style.cssText = `position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10000000; pointer-events: none;`;
       document.body.appendChild(canvas);
 
@@ -516,14 +515,14 @@ document.addEventListener('DOMContentLoaded', () => {
       animate();
     }
 
-    // Step 3: Certificate Card HUD with Cyberpunk Mode Toggle
-    function _displayCertHUD() {
-      if (document.getElementById("__cert_diag_hud")) return;
+    // Step 3: Developer Info & Theme Diagnostics Modal
+    function _renderDiagnosticsHUD() {
+      if (document.getElementById("__sys_diagnostics_modal")) return;
 
       const isCyberActive = document.body.classList.contains('cyberpunk-mode');
 
       const hud = document.createElement("div");
-      hud.id = "__cert_diag_hud";
+      hud.id = "__sys_diagnostics_modal";
       hud.style.cssText = `
         position: fixed;
         inset: 0;
@@ -598,7 +597,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <!-- GitHub Link Button -->
-          <a id="__cert_gh_btn" class="__cert-gh-btn" href="https://github.com/ikramuzzaman455173" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 7px 10px; margin-bottom: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; color: #f1f5f9; text-decoration: none; font-size: 11px; font-weight: 500; transition: all 0.2s ease; box-sizing: border-box; cursor: pointer;">
+          <a id="__dev_portal_link" class="__cert-gh-btn" href="https://github.com/ikramuzzaman455173" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 7px 10px; margin-bottom: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; color: #f1f5f9; text-decoration: none; font-size: 11px; font-weight: 500; transition: all 0.2s ease; box-sizing: border-box; cursor: pointer;">
             <svg height="14" width="14" viewBox="0 0 16 16" fill="currentColor" style="flex-shrink: 0;">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
             </svg>
@@ -611,7 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </button>
 
           <!-- Close Action Button -->
-          <button id="__close_cert_btn" class="__cert-close-btn" style="width: 100%; padding: 7px 12px; background: linear-gradient(135deg, #007bff, #0056b3); color: #fff; border: none; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-transform: none; letter-spacing: 0.3px; transition: all 0.2s ease;">
+          <button id="__close_diag_btn" class="__cert-close-btn" style="width: 100%; padding: 7px 12px; background: linear-gradient(135deg, #007bff, #0056b3); color: #fff; border: none; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-transform: none; letter-spacing: 0.3px; transition: all 0.2s ease;">
             বন্ধ করুন (বা ESC চাপুন)
           </button>
         </div>
@@ -630,7 +629,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isNowCyber) {
           cyberBtn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
           cyberBtnText.textContent = 'নিয়ন মোড চালু আছে ✔';
-          _fireConfetti();
+          _emitParticleFX();
         } else {
           cyberBtn.style.background = 'linear-gradient(135deg, #ec4899, #8b5cf6)';
           cyberBtnText.textContent = 'সাইবারপাঙ্ক নিয়ন মোড টগল';
@@ -638,7 +637,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       // GitHub link handler
-      document.getElementById("__cert_gh_btn")?.addEventListener("click", (e) => {
+      document.getElementById("__dev_portal_link")?.addEventListener("click", (e) => {
         e.preventDefault();
         const url = "https://github.com/ikramuzzaman455173";
         if (chrome.tabs && chrome.tabs.create) {
@@ -657,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === "Escape") closeHandler();
       };
 
-      document.getElementById("__close_cert_btn")?.addEventListener("click", closeHandler);
+      document.getElementById("__close_diag_btn")?.addEventListener("click", closeHandler);
       window.addEventListener("keydown", escKeyHandler);
     }
   })();
