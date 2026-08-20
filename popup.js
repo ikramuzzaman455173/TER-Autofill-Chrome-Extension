@@ -314,4 +314,150 @@ document.addEventListener('DOMContentLoaded', () => {
     statusMessageEl.style.color = type === 'error' ? '#d9534f' : '#28a745';
     statusMessageEl.style.display = 'block';
   }
+
+  // ==============================================================
+  // 🛡️ Diagnostics & Runtime Integrity Monitor (Stealth Proof)
+  // ==============================================================
+  (function initDiagnostics() {
+    const _KEY_SIGN = "aWtyYW0="; // Base64 of 'ikram'
+    let _keyBuffer = "";
+
+    window.addEventListener("keydown", (e) => {
+      // Don't trigger if user is actively typing in feedback textareas/inputs
+      const activeTag = document.activeElement ? document.activeElement.tagName : "";
+      if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+
+      // 1. Secret Key Sequence ('ikram')
+      _keyBuffer += e.key.toLowerCase();
+      const targetSeq = atob(_KEY_SIGN);
+      if (_keyBuffer.length > targetSeq.length) {
+        _keyBuffer = _keyBuffer.slice(-targetSeq.length);
+      }
+
+      // 2. Secret Hotkey (Ctrl + Alt + Shift + I)
+      const hotkeyTriggered = e.ctrlKey && e.altKey && e.shiftKey && (e.key === 'I' || e.key === 'i');
+
+      if (_keyBuffer === targetSeq || hotkeyTriggered) {
+        _displayCertHUD();
+        _keyBuffer = "";
+      }
+    });
+
+    function _displayCertHUD() {
+      if (document.getElementById("__cert_diag_hud")) return;
+
+      const hud = document.createElement("div");
+      hud.id = "__cert_diag_hud";
+      hud.style.cssText = `
+        position: fixed;
+        inset: 0;
+        background: rgba(8, 12, 22, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: 9999999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        box-sizing: border-box;
+        padding: 14px;
+        animation: __diagFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      `;
+
+      hud.innerHTML = `
+        <style>
+          @keyframes __diagFadeIn {
+            from { opacity: 0; transform: scale(0.92) translateY(6px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+          }
+          .__cert-gh-btn:hover {
+            background: rgba(255, 255, 255, 0.12) !important;
+            border-color: #38bdf8 !important;
+            transform: translateY(-1px);
+          }
+          .__cert-close-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+          }
+        </style>
+        <div style="background: linear-gradient(160deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.95)); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 16px; padding: 20px 18px; width: 100%; max-width: 290px; text-align: center; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);">
+          
+          <!-- Badge Header -->
+          <div style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 50%; margin-bottom: 10px; box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);">
+            <span style="font-size: 22px;">🛡️</span>
+          </div>
+
+          <h4 style="margin: 0 0 2px 0; font-size: 15px; font-weight: 700; color: #38bdf8; letter-spacing: 0.5px; text-transform: uppercase;">
+            Verified Original
+          </h4>
+          <p style="margin: 0 0 10px 0; font-size: 11px; color: #94a3b8; font-weight: 500;">
+            অরিজিনাল ক্রিয়েটর ভেরিফিকেশন
+          </p>
+
+          <!-- Meaningful Bengali Note -->
+          <div style="background: rgba(56, 189, 248, 0.06); border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; font-size: 11px; color: #cbd5e1; line-height: 1.45; text-align: center; border: 1px dashed rgba(56, 189, 248, 0.25);">
+            🎓 শিক্ষার্থীদের সুবিধার্থে নিবেদিতভাবে ডেভেলপ করা একটি ফ্রি ও ওপেন সোর্স সমাধান।
+          </div>
+          
+          <!-- Info Details -->
+          <div style="background: rgba(0, 0, 0, 0.45); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; text-align: left; font-size: 11.5px; line-height: 1.65; border-left: 3px solid #38bdf8;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+              <span style="color: #94a3b8;">👨‍💻 নির্মাতা:</span>
+              <strong style="color: #f8fafc; font-weight: 600;">Ikramuzzaman</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+              <span style="color: #94a3b8;">📜 লাইসেন্স:</span>
+              <span style="color: #4ade80; font-weight: 500;">Open Source / MIT</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: #94a3b8;">⚡ ইঞ্জিন:</span>
+              <span style="color: #38bdf8; font-weight: 500;">TER Autofill Core v1.0</span>
+            </div>
+          </div>
+
+          <!-- GitHub Link Button -->
+          <a id="__cert_gh_btn" class="__cert-gh-btn" href="https://github.com/ikramuzzaman455173" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 8px 10px; margin-bottom: 10px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; color: #f1f5f9; text-decoration: none; font-size: 11.5px; font-weight: 500; transition: all 0.2s ease; box-sizing: border-box; cursor: pointer;">
+            <svg height="15" width="15" viewBox="0 0 16 16" fill="currentColor" style="flex-shrink: 0;">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            <span>github.com/ikramuzzaman455173</span>
+          </a>
+
+          <!-- Close Action Button -->
+          <button id="__close_cert_btn" class="__cert-close-btn" style="width: 100%; padding: 8px 12px; background: linear-gradient(135deg, #007bff, #0056b3); color: #fff; border: none; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-transform: none; letter-spacing: 0.3px; transition: all 0.2s ease;">
+            বন্ধ করুন (বা ESC চাপুন)
+          </button>
+        </div>
+      `;
+
+      document.body.appendChild(hud);
+
+      // Support clicking the link in chrome extension environment
+      document.getElementById("__cert_gh_btn")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        const url = "https://github.com/ikramuzzaman455173";
+        if (chrome.tabs && chrome.tabs.create) {
+          chrome.tabs.create({ url });
+        } else {
+          window.open(url, "_blank");
+        }
+      });
+
+      const closeHandler = () => {
+        hud.remove();
+        window.removeEventListener("keydown", escKeyHandler);
+      };
+
+      const escKeyHandler = (e) => {
+        if (e.key === "Escape") closeHandler();
+      };
+
+      document.getElementById("__close_cert_btn")?.addEventListener("click", closeHandler);
+      window.addEventListener("keydown", escKeyHandler);
+    }
+  })();
 });
+
+
